@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Employee | Personnel Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .form-container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 35px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group label {
+            color: #d8d5ee;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 13px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.08);
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group select option {
+            background: #24233d;
+            color: white;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .cancel-button {
+            padding: 12px 22px;
+            border-radius: 10px;
+            color: #ddd9f5;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .primary-button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background: #9b8cff;
+            color: #17152c;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <h1>Add New Employee</h1>
+    <p>Enter the employee information below.</p>
+
+    <form method="POST" action="/employees/add">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" name="first_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" name="last_name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" name="phone_number">
+            </div>
+
+            <div class="form-group">
+                <label>Hire Date</label>
+                <input type="date" name="hire_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>Current Salary</label>
+                <input type="number" name="current_salary"
+                       min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label>Department</label>
+                <select name="department_id" required>
+                    <option value="">Select Department</option>
+                    {% for department in departments %}
+                        <option value="{{ department.department_id }}">
+                            {{ department.department_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Job Position</label>
+                <select name="position_id" required>
+                    <option value="">Select Position</option>
+                    {% for position in positions %}
+                        <option value="{{ position.position_id }}">
+                            {{ position.position_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="/employees" class="cancel-button">Cancel</a>
+            <button type="submit" class="primary-button">
+                Add Employee
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

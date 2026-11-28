@@ -1,0 +1,25 @@
+
+name: personnel-management-system
+services:
+  postgres:
+    image: postgres:17
+    container_name: personnel_management_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: personnel_db
+      POSTGRES_USER: personnel_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${PG_PORT:-5434}:5432"
+    volumes:
+      - personnel_postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U personnel_user -d personnel_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  personnel_postgres_data:
