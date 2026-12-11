@@ -1,8 +1,29 @@
+# Local configuration and secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+.ssh/
+id_rsa
+id_ed25519
+*.p12
+*.pfx
+
+# Python, editor and OS artifacts
 venv/
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 .DS_Store
+.idea/
+.vscode/
+
+# Local test and visual artifacts
+screenshots/
+test-results/
+playwright-report/
+coverage/
+.coverage
+*.log

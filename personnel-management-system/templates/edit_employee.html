@@ -1,158 +1,83 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Employee | Personnel Management</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
-    <style>
-        .form-container {
-            max-width: 850px;
-            margin: 30px auto;
-            padding: 35px;
-            border-radius: 20px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 22px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-
-        .form-group label {
-            color: #d8d5ee;
-            font-size: 14px;
-        }
-
-        .form-group input,
-        .form-group select {
-            padding: 13px 15px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.15);
-            background: rgba(255,255,255,0.08);
-            color: white;
-            outline: none;
-            font-size: 14px;
-        }
-
-        .form-group select option {
-            background: #24233d;
-            color: white;
-        }
-
-        .form-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .cancel-button {
-            padding: 12px 22px;
-            border-radius: 10px;
-            color: #ddd9f5;
-            text-decoration: none;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .primary-button {
-            padding: 12px 22px;
-            border: none;
-            border-radius: 10px;
-            background: #9b8cff;
-            color: #17152c;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        @media (max-width: 650px) {
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
+{% extends 'base.html' %}
+{% set active_page = 'employees' %}{% set page_title = 'Employee' %}
+{% block content %}
 <div class="form-container">
 
     <h1>Edit Employee</h1>
     <p>Update the employee information below.</p>
 
-    <form method="POST">
+    <form method="POST" data-edit-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
         <div class="form-grid">
 
             <div class="form-group">
                 <label>First Name</label>
                 <input type="text" name="first_name"
-                       value="{{ employee.first_name }}" required>
+                       value="{{ employee.first_name }}" required {% if errors is defined and errors.get('first_name') %}aria-invalid="true"{% endif %}>
+                {% if errors is defined and errors.get('first_name') %}<small class="field-error">{{ errors.first_name }}</small>{% endif %}
             </div>
 
             <div class="form-group">
                 <label>Last Name</label>
                 <input type="text" name="last_name"
-                       value="{{ employee.last_name }}" required>
+                       value="{{ employee.last_name }}" required {% if errors is defined and errors.get('last_name') %}aria-invalid="true"{% endif %}>
+                {% if errors is defined and errors.get('last_name') %}<small class="field-error">{{ errors.last_name }}</small>{% endif %}
             </div>
 
             <div class="form-group">
                 <label>Email</label>
                 <input type="email" name="email"
-                       value="{{ employee.email }}" required>
+                       value="{{ employee.email }}" required {% if errors is defined and errors.get('email') %}aria-invalid="true"{% endif %}>
+                {% if errors is defined and errors.email %}<small class="field-error">{{ errors.email }}</small>{% endif %}
             </div>
 
             <div class="form-group">
                 <label>Phone Number</label>
-                <input type="text" name="phone_number"
-                       value="{{ employee.phone_number or '' }}">
+                <input type="tel" name="phone_number" maxlength="20"
+                       value="{{ employee.phone_number or '' }}" {% if errors is defined and errors.get('phone_number') %}aria-invalid="true"{% endif %}>
+                {% if errors is defined and errors.get('phone_number') %}<small class="field-error">{{ errors.phone_number }}</small>{% endif %}
             </div>
 
             <div class="form-group">
                 <label>Hire Date</label>
                 <input type="date" name="hire_date"
-                       value="{{ employee.hire_date }}" required>
+                       value="{{ employee.hire_date }}" required {% if errors is defined and errors.get('hire_date') %}aria-invalid="true"{% endif %}>
+                {% if errors is defined and errors.get('hire_date') %}<small class="field-error">{{ errors.hire_date }}</small>{% endif %}
             </div>
 
             <div class="form-group">
                 <label>Current Salary</label>
                 <input type="number" name="current_salary"
                        value="{{ employee.current_salary }}"
-                       min="0" step="0.01" required>
+                       min="0" step="0.01" required {% if errors is defined and errors.get('current_salary') %}aria-invalid="true"{% endif %}>
+                {% if errors is defined and errors.get('current_salary') %}<small class="field-error">{{ errors.current_salary }}</small>{% endif %}
             </div>
 
             <div class="form-group">
                 <label>Department</label>
-                <select name="department_id" required>
+                <select name="department_id" required {% if errors is defined and errors.get('department_id') %}aria-invalid="true"{% endif %}>
                     {% for department in departments %}
                         <option value="{{ department.department_id }}"
-                            {% if department.department_id == employee.department_id %}selected{% endif %}>
+                            {% if department.department_id|string == employee.department_id|string %}selected{% endif %}>
                             {{ department.department_name }}
                         </option>
                     {% endfor %}
                 </select>
+                {% if errors is defined and errors.get('department_id') %}<small class="field-error">{{ errors.department_id }}</small>{% endif %}
             </div>
 
             <div class="form-group">
                 <label>Job Position</label>
-                <select name="position_id" required>
+                <select name="position_id" required {% if errors is defined and errors.get('position_id') %}aria-invalid="true"{% endif %}>
                     {% for position in positions %}
                         <option value="{{ position.position_id }}"
-                            {% if position.position_id == employee.position_id %}selected{% endif %}>
+                            {% if position.position_id|string == employee.position_id|string %}selected{% endif %}>
                             {{ position.position_name }}
                         </option>
                     {% endfor %}
                 </select>
+                {% if errors is defined and errors.get('position_id') %}<small class="field-error">{{ errors.position_id }}</small>{% endif %}
             </div>
 
         </div>
@@ -169,5 +94,5 @@
 
 </div>
 
-</body>
-</html>
+
+{% endblock %}

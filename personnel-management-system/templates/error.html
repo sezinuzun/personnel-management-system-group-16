@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% set page_title = 'Error' %}
+{% block content %}<section class="glass error-card"><p class="eyebrow">{{ code }} ERROR</p><h1>{{ heading }}</h1><p>{{ message }}</p><a class="primary-button" href="{{ url_for('home') }}">Return to workspace</a></section>{% endblock %}
+{% block anonymous %}<section class="glass error-card"><p class="eyebrow">{{ code }} ERROR</p><h1>{{ heading }}</h1><p>{{ message }}</p><a class="primary-button" href="{{ url_for('login') }}">Go to login</a></section>{% endblock %}

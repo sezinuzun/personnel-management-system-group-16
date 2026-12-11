@@ -31,10 +31,17 @@
             margin-bottom: 35px;
         }
 
-        .login-brand .brand-icon {
-            font-size: 35px;
-            color: #b9a9ed;
+        .login-brand .brand-lockup {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
             margin-bottom: 10px;
+        }
+
+        .login-brand .brand-icon {
+            color: white;
+            font-size: 22px;
         }
 
         .login-brand h1 {
@@ -92,6 +99,10 @@
             opacity: 0.9;
         }
 
+        .login-button:focus-visible { outline: 2px solid #c2b5ff; outline-offset: 3px; }
+        .login-button:active { filter: brightness(.9); }
+        .login-button:disabled { opacity: .55; cursor: not-allowed; }
+
         .error-message {
             padding: 12px;
             margin-bottom: 20px;
@@ -115,8 +126,10 @@
 <div class="login-container">
 
     <div class="login-brand">
-        <div class="brand-icon">✦</div>
-        <h1>PMIS</h1>
+        <div class="brand-lockup">
+            <div class="brand-icon">✦</div>
+            <h1>PMIS</h1>
+        </div>
         <p>Personnel Management Information System</p>
     </div>
 
@@ -129,6 +142,7 @@
     {% endwith %}
 
     <form method="POST" action="/login">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
         <div class="form-group">
             <label for="username">Username</label>

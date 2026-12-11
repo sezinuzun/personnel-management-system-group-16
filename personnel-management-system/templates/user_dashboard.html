@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% set active_page = 'dashboard' %}{% set page_title = 'Dashboard' %}
+{% block content %}
+{% macro arrow(diagonal=false) %}<svg class="action-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ 'M4 12 12 4 M5 4h7v7' if diagonal else 'M2 8h11 M9 4l4 4-4 4' }}" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endmacro %}
+<div class="user-dashboard">
+<section class="welcome"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Welcome, <span>{{ session.name }}</span></h1><p class="welcome-text">Your employee number is {{ employee_number }}. Review your information and requests in one place.</p><a class="primary-button" href="{{ url_for('profile') }}">View my profile {{ arrow() }}</a></div></section>
+<section class="stats-grid"><div class="stat-card glass"><p>Pending Leave Requests</p><h2>{{ counts.pending }}</h2><a class="dashboard-link" href="{{ url_for('module_list',name='leave') }}">View requests {{ arrow() }}</a></div><div class="stat-card glass"><p>Approved Leave Requests</p><h2>{{ counts.approved }}</h2><a class="dashboard-link" href="{{ url_for('module_list',name='leave') }}">View requests {{ arrow() }}</a></div><div class="stat-card glass"><p>Attendance Records</p><h2>{{ counts.attendance }}</h2><a class="dashboard-link" href="{{ url_for('module_list',name='attendance') }}">View attendance {{ arrow() }}</a></div></section>
+<section class="modules-section"><div class="section-title"><div><p class="eyebrow">YOUR INFORMATION</p><h2>Quick access</h2></div></div><div class="module-grid"><a class="module-card glass" href="{{ url_for('module_list',name='payroll') }}"><h3>My Payroll</h3><p>View your payroll records.</p><span class="card-arrow">{{ arrow(true) }}</span></a><a class="module-card glass" href="{{ url_for('module_list',name='performance') }}"><h3>My Performance</h3><p>View your performance reviews.</p><span class="card-arrow">{{ arrow(true) }}</span></a><a class="module-card glass" href="{{ url_for('module_edit',name='leave') }}"><h3>Request Leave</h3><p>Submit a new leave request.</p><span class="card-arrow">{{ arrow(true) }}</span></a></div></section>
+</div>
+{% endblock %}

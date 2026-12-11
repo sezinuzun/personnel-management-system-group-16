@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: personnel_db
+      POSTGRES_USER: personnel_user
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:-local-demo-password}
+    volumes:
+      - pmis_data:/var/lib/postgresql/data
+      - ./personnel-management-system-post/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./personnel-management-system-post/data.sql:/docker-entrypoint-initdb.d/02_data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U personnel_user -d personnel_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  web:
+    build: ./personnel-management-system
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_PASSWORD: ${DEMO_DB_PASSWORD:-local-demo-password}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:-local-demo-secret-change-for-deployment}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-5000}:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pmis_data:

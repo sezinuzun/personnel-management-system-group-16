@@ -1,77 +1,6 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PMIS | People Management</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-
-<body>
-
-<div class="background-glow glow-one"></div>
-<div class="background-glow glow-two"></div>
-<div class="background-glow glow-three"></div>
-
-<div class="app-layout">
-
-    <aside class="sidebar glass">
-        <div class="brand">
-            <div class="brand-icon">✦</div>
-            <span>PMIS</span>
-        </div>
-
-        <p class="menu-label">WORKSPACE</p>
-
-        <nav>
-            <a href="/" class="nav-item active"><span>⌂</span> Dashboard</a>
-            <a href="/employees" class="nav-item"><span>♙</span> Employees</a>
-            <a href="#" class="nav-item"><span>▦</span> Departments</a>
-            <a href="#" class="nav-item"><span>◷</span> Attendance</a>
-            <a href="#" class="nav-item"><span>✧</span> Leave Requests</a>
-            <a href="#" class="nav-item"><span>▤</span> Payroll</a>
-            <a href="#" class="nav-item"><span>⌁</span> Performance</a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="support-icon">?</div>
-            <div>
-                <strong>Need help?</strong>
-                <p>Contact your administrator</p>
-            </div>
-        </div>
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-            <div class="breadcrumb">Workspace / <strong>Dashboard</strong></div>
-
-            <div class="top-actions">
-                <button class="icon-button">⌕</button>
-                <button class="icon-button">♧</button>
-
-                <div class="user-profile">
-                    <div class="avatar">
-                        {{ session.get('name', 'U')[0] }}
-                    </div>
-                    <div>
-                        <strong>{{ session.get('name', 'User') }}</strong>
-                        <p>{{ session.get('role', 'USER') }} account</p>
-                    </div>
-                </div>
-
-                <form action="/logout" method="POST" class="logout-form">
-                    <button type="submit" class="logout-button"
-                            title="Logout" aria-label="Logout">
-                        <span class="logout-icon">↪</span>
-                        <span>Logout</span>
-                    </button>
-                </form>
-            </div>
-        </header>
-
+{% extends 'base.html' %}
+{% set active_page = 'dashboard' %}{% set page_title = 'Dashboard' %}
+{% block content %}
         <section class="welcome">
             <div>
                 <p class="eyebrow">PERSONNEL MANAGEMENT SYSTEM</p>
@@ -133,7 +62,7 @@
                     <h2>Your workspace</h2>
                     <p>Everything you need to manage your people.</p>
                 </div>
-                <span class="view-label">7 MODULES</span>
+                <span class="view-label">{{ module_count }} MODULES</span>
             </div>
 
             <div class="module-grid">
@@ -145,42 +74,49 @@
                     <span class="card-arrow">↗</span>
                 </a>
 
-                <a href="#" class="module-card glass">
+                <a href="/modules/departments" class="module-card glass">
                     <div class="module-icon blue">▦</div>
                     <h3>Departments</h3>
                     <p>Organize departments and managers.</p>
                     <span class="card-arrow">↗</span>
                 </a>
 
-                <a href="#" class="module-card glass">
+                <a href="/modules/positions" class="module-card glass">
+                    <div class="module-icon purple">◇</div>
+                    <h3>Job Positions</h3>
+                    <p>View and manage job positions.</p>
+                    <span class="card-arrow">↗</span>
+                </a>
+
+                <a href="/modules/attendance" class="module-card glass">
                     <div class="module-icon cyan">◷</div>
                     <h3>Attendance</h3>
                     <p>Monitor attendance and working hours.</p>
                     <span class="card-arrow">↗</span>
                 </a>
 
-                <a href="#" class="module-card glass">
+                <a href="/modules/leave" class="module-card glass">
                     <div class="module-icon pink">✧</div>
                     <h3>Leave Requests</h3>
                     <p>Review and manage leave applications.</p>
                     <span class="card-arrow">↗</span>
                 </a>
 
-                <a href="#" class="module-card glass">
+                <a href="/modules/payroll" class="module-card glass">
                     <div class="module-icon orange">▤</div>
                     <h3>Payroll</h3>
                     <p>Manage salaries, bonuses and deductions.</p>
                     <span class="card-arrow">↗</span>
                 </a>
 
-                <a href="#" class="module-card glass">
+                <a href="/modules/performance" class="module-card glass">
                     <div class="module-icon green">⌁</div>
                     <h3>Performance Reviews</h3>
                     <p>Track employee performance and feedback.</p>
                     <span class="card-arrow">↗</span>
                 </a>
 
-                <a href="#" class="module-card glass">
+                <a href="/modules/accounts" class="module-card glass">
                     <div class="module-icon purple">⚙</div>
                     <h3>User Accounts</h3>
                     <p>Manage system users and access roles.</p>
@@ -190,13 +126,4 @@
             </div>
         </section>
 
-        <footer>
-            <span>PMIS · Personnel Management Information System</span>
-            <span>People. Performance. Progress.</span>
-        </footer>
-
-    </main>
-</div>
-
-</body>
-</html>
+{% endblock %}
