@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}PMIS{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">{% block head %}{% endblock %}</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}PMIS{% endblock %}</title><link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg', v=5) }}"><link rel="icon" type="image/png" sizes="64x64" href="{{ url_for('static', filename='favicon.png', v=5) }}"><link rel="alternate icon" href="{{ url_for('static', filename='favicon.ico', v=5) }}"><link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.png', v=5) }}"><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='snowfall.css') }}"><script src="{{ url_for('static', filename='snowfall.js', v=11) }}" defer></script>{% block head %}{% endblock %}</head>
 <body><div class="background-glow glow-one"></div><div class="background-glow glow-two"></div><div class="background-glow glow-three"></div>
 {% if session.get('user_id') %}
 {% set active = active_page|default('') %}
