@@ -1,5 +1,6 @@
 services:
   db:
+    restart: unless-stopped
     image: postgres:17
     environment:
       POSTGRES_DB: personnel_db
@@ -15,6 +16,7 @@ services:
       timeout: 5s
       retries: 15
   web:
+    restart: unless-stopped
     build: ./personnel-management-system
     environment:
       DB_HOST: db
